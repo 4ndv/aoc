@@ -10,7 +10,8 @@ fn main() {
 
     let size = map.len();
 
-    let mut count = 0;
+    let mut count_p_1 = 0;
+    let mut count_p_2 = 0;
 
     for x in 0..size {
         for y in 0..size {
@@ -24,7 +25,13 @@ fn main() {
                         map[x + end - i][y],
                         map[x + end][y + end - i],
                     ) {
-                        ('#', '#', '#', '#') => count += 1,
+                        ('#', '#', '#', '#') => {
+                            if i == 0 {
+                                count_p_1 += 1
+                            }
+
+                            count_p_2 += 1
+                        }
                         _ => (),
                     }
                 }
@@ -32,5 +39,5 @@ fn main() {
         }
     }
 
-    println!("{}", count);
+    println!("{} {}", count_p_1, count_p_2);
 }
